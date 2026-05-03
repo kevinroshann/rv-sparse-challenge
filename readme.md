@@ -12,20 +12,31 @@ The function scans each row of matrix A. For every non-zero element, it stores t
 Approach
 
 Initialize row_ptrs[0] = 0 and a counter nnz = 0
+
 For each row:
+
 	Iterate through all columns
+	
 	If A[i][j] != 0:
+	
 		Store value in values[nnz]
+		
 		Store column index in col_indices[nnz]
+		
 		Accumulate values[nnz] * x[j] into y[i]
+		
 		Increment nnz
+		
 	Set row_ptrs[i + 1] = nnz
+	
 Return total non-zero count via out_nnz
 
 CSR Representation
 
 values: stores non-zero elements
+
 col_indices: column index for each value
+
 row_ptrs: marks start and end of each row in values
 
 For row i, elements are stored from index row_ptrs[i] to row_ptrs[i+1] - 1.
@@ -33,11 +44,13 @@ For row i, elements are stored from index row_ptrs[i] to row_ptrs[i+1] - 1.
 Complexity
 
 Time: O(rows × cols)
+
 Space: O(nnz), using pre-allocated buffers
 
 Constraints
 
 No dynamic memory allocation inside the function
+
 All buffers are provided by the caller
 
 Compilation
